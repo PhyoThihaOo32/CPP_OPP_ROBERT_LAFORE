@@ -1,3 +1,5 @@
+
+
 #include <iostream>
 #include <cstring>
 using namespace std;
@@ -30,6 +32,7 @@ public:
 
     // Concatenation operator
     String operator+(const String &) const;
+    String operator+=(const String &);
     // Equality operator
     bool operator==(const String &) const;
     // Greater-than operator (lexicographic compare)
@@ -53,6 +56,20 @@ String String::operator+(const String &s) const
     return temp;
 }
 
+/*
+2. A program that substitutes an overloaded += operator for the overloaded + operator in the STRPLUS program in this chapter. This operator should allow statements like:
+s1 += s2;
+where s2 is added (concatenated) to s1 and the result is left in s1. The operator should also permit the results of the operation to be used in other calculations, as in:
+s3 = s1 += s2;
+*/
+String String::operator+=(const String &s)
+{
+
+    int remainingSpace = SIZE - (strlen(str) + 1);
+    strncat(str, s.str, remainingSpace);
+    return *this;
+}
+
 // Equality operator
 bool String::operator==(const String &s) const
 {
@@ -67,27 +84,28 @@ bool String::operator>(const String &s) const
 
 char &String::operator[](int index)
 {
+
     if (index >= 0 && index < SIZE)
     {
         return str[index];
+    }
+    else
+    {
+        throw out_of_range("Invalid Index.");
     }
 }
 
 int main()
 {
-    String s1("Hello");
-    String s2(" World");
-    String s3 = s1 + s2;
+    String s1("Hello"); // 11 -> rspace 6
+    String s2("World"); // 5
+    String s3;
 
-    cout << "Concatenation: ";
+    // test operator +=
+    s3 = s1 += s2;
+
+    s1.display();
     s3.display();
-
-    if (s1 == s2)
-        cout << "s1 and s2 are equal." << endl;
-    else if (s1 > s2)
-        cout << "s1 is lexicographically greater than s2." << endl;
-    else
-        cout << "s1 is lexicographically smaller than s2." << endl;
 
     return 0;
 }

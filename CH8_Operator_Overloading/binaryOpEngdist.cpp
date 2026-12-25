@@ -1,3 +1,13 @@
+/*
+1.
+To the Distance class in the ENGLPLUS program in this chapter, add an overloaded – operator that subtracts two distances. It should allow statements like:
+
+dist3 = dist1 - dist2;
+
+Assume that the operator will never be used to subtract a larger number from a smaller one
+(that is, negative distances are not allowed)
+*/
+
 #include <iostream>
 
 using namespace std;
@@ -12,7 +22,7 @@ private:
 public:
     Distance() : feet(0), inches(0.0) {};
     Distance(int f, float i) : feet(f), inches(i) {};
-    // conversion constructor : float(meter) to distance(feet/inch)
+    // conversion constructor : float(meter) to Distance(feet/inch)
     explicit Distance(float meter)
     {
         float tfeet = meter * MTF;
@@ -35,6 +45,7 @@ public:
     }
 
     Distance operator+(const Distance &) const;
+    Distance operator-(const Distance &) const;
     bool operator>(const Distance &) const;
     void operator+=(const Distance &);
     operator float() const; // a conversion operator that convert this object into float value
@@ -56,12 +67,47 @@ Distance Distance::operator+(const Distance &d) const
     return Distance(tfeet, tinches);
 }
 
+// substracting from larger Distance and return the (result) Distance
+// 	•	this → pointer *this → the actual object
+Distance Distance::operator-(const Distance &d) const
+{ // 12 ft 12.8 in - 9 ft 19.2 in
+    float tinches = inches;
+    int tfeet = feet;
+    if (*this > d)
+    {
+        if (inches < d.inches)
+        {
+            tinches += 12.0;
+            tfeet--;
+        }
+        tinches -= d.inches;
+        tfeet -= d.feet;
+    }
+    // 2 feet 12.5 in - 19 ft 11.2 in
+    // 19 ft 11.2 in - 2 feet 12.5 in
+    else
+    {
+        tinches = d.inches;
+        tfeet = d.feet;
+        if (d.inches < inches)
+        {
+            tinches += 12.0;
+            tfeet--;
+        }
+        tinches -= inches;
+        tfeet -= feet;
+    }
+
+    return Distance(tfeet, tinches);
+}
+
 bool Distance::operator>(const Distance &d) const
 {
-    float tdist = inches + (feet / 12.0);
-    float odist = d.inches + (d.feet / 12.0);
-
-    return (tdist > odist) ? true : false;
+    // Convert THIS object to total inchess
+    float tdist = inches + (feet * 12.0);
+    // Convert the argument object to total inches
+    float odist = d.inches + (d.feet * 12.0);
+    return tdist > odist;
 }
 
 void Distance::operator+=(const Distance &d)
@@ -86,31 +132,11 @@ void fancyDistance(Distance);
 int main()
 {
 
-    Distance d1(2, 2), d2(3, 3), d3, d4;
+    Distance d1(12, 40), d2(9, 20), d3;
 
-    d3 = d1 + d2;
-    d4 = d1 + d2 + d3;
+    d3 = d2 - d1;
 
     d3.display();
-    d4.display();
-
-    if (d2 > d1)
-    {
-        cout << "d2 greater than d1." << endl;
-    }
-    else
-        cout << "d1 greater than d2." << endl;
-
-    Distance d5(2.0);
-
-    d5.display();
-
-    float meterD5 = d5;
-
-    cout << meterD5 << endl;
-
-    cout << "Testing explicit: " << endl;
-    // fancyDistance(meterD5);
 
     return 0;
 }
@@ -123,9 +149,7 @@ void fancyDistance(Distance d)
 
 /*
 Learning Notes:
-
-✅ static const int works because integral types were always allowed
-⚠️ static const float needs constexpr (or an external definition) because floating-point
+static const int works because integral types were always allowed
+static const float needs constexpr (or an external definition) because floating-point
 constants weren’t allowed until C++11
-
 */

@@ -10,7 +10,7 @@ have the swap() function interchange two struct Time values.
 #include <iostream>
 using namespace std;
 
-struct Time
+struct Time2
 {
     int hour;
     int minute;
@@ -18,13 +18,13 @@ struct Time
 };
 
 void swap(int &, int &);
-void swap(Time &, Time &);
-void displayTime(const Time &);
+void swap(Time2 &, Time2 &);
+void displayTime(const Time2 &);
 
 int main()
 {
     int num1, num2;
-    Time time1, time2;
+    Time2 time1, time2;
 
     // Exercise 8: swap integers
     cout << "Enter two integers: ";
@@ -69,15 +69,15 @@ void swap(int &x, int &y)
 }
 
 // Swap two Time structures
-void swap(Time &t1, Time &t2)
+void swap(Time2 &t1, Time2 &t2)
 {
-    Time temp = t1;
+    Time2 temp = t1;
     t1 = t2;
     t2 = temp;
 }
 
 // Display Time
-void displayTime(const Time &t)
+void displayTime(const Time2 &t)
 {
     cout << t.hour << ":" << t.minute << ":" << t.second << endl;
 }

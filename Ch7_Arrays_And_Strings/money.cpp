@@ -85,7 +85,10 @@ string Money::ldtoms(long double ld)
     // Add dollar sign to the beginning
     string str = os.str().insert(0, "$");
 
-    // Insert commas for readability (simple pattern)
+    // Insert commas every 4 characters starting after '$'.
+    // This is a simple spacing approach and avoids inserting
+    // commas near the decimal portion (last 3 characters).
+
     for (int i = 1; i < str.length(); i++)
     {
         if (i % 4 == 0 && i < (str.length() - 3))

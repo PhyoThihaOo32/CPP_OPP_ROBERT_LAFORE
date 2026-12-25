@@ -1,8 +1,11 @@
 /*
-1.Create a class that imitates part of the functionality of the basic data type int.
-Call the class Int (note different capitalization). The only data in this class is an int variable.
-Include member functions to initialize an Int to 0, to initialize it to an int value,
-to display it (it looks just like an int), and to add two Int values.
+4.
+Create a class Int based on Exercise 1 in Chapter 6. Overload four integer arithmetic operators (+, -, *, and /) so that they operate on objects of type Int.
+If the result of any arithmetic operation exceeds the normal range of int values (in a 32-bit environment)—from 2,147,483,648 to –2,147,483,647—have the operator print a warning and terminate the program.
+Such a data type might be useful where mistakes caused by arithmetic overflow are unacceptable.
+Hint: To facilitate checking for overflow, perform the calculations using type long double.
+Write a program to test this class.
+
 */
 
 #include <iostream>
@@ -45,6 +48,12 @@ public:
         }
         else
             return 1;
+    }
+
+    Int &operator+(const Int &i) const
+    {
+        number + i.number;
+        return *this;
     }
 };
 

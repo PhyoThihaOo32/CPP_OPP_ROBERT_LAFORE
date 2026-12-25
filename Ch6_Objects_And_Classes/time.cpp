@@ -35,19 +35,20 @@ public:
     Time addTime(const Time &t1, const Time &t2) const
     {
         Time temp;
+
         temp.second = t1.second + t2.second;
         if (temp.second >= 60)
         {
             temp.second -= 60;
             temp.minute++;
         }
-        temp.minute = t1.minute + t2.minute;
+        temp.minute += (t1.minute + t2.minute);
         if (temp.minute >= 60)
         {
             temp.minute -= 60;
             temp.hour++;
         }
-        temp.hour = t1.hour + t2.hour;
+        temp.hour += (t1.hour + t2.hour);
 
         return temp;
     }
@@ -55,7 +56,7 @@ public:
 
 int main()
 {
-    const Time t1(23, 50, 12), t2(21, 25, 2);
+    const Time t1(23, 50, 30), t2(21, 25, 20);
     Time t3;
 
     t3.addTime(t1, t2).display();

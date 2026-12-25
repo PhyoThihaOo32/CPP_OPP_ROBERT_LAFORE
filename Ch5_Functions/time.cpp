@@ -9,7 +9,7 @@ and displaying the value of seconds it returns.
 #include <iostream>
 using namespace std;
 
-struct Time
+struct Time2
 {
     int hour;
     int minute;
@@ -17,7 +17,7 @@ struct Time
 };
 
 unsigned long hms_to_secs(int, int, int);
-Time sec_to_time(long);
+Time2 sec_to_time(long);
 
 int main()
 {
@@ -25,7 +25,7 @@ int main()
     long total_second;
     char choice;
     char c1, c2;
-    Time convertedTime;
+    Time2 convertedTime;
 
     do
     {
@@ -58,9 +58,9 @@ unsigned long hms_to_secs(int hour, int min, int sec)
     return hour * 3600 + min * 60 + sec;
 }
 
-Time sec_to_time(long totalSeconds)
+Time2 sec_to_time(long totalSeconds)
 {
-    Time t;
+    Time2 t;
     t.hour = totalSeconds / 3600;
     t.minute = (totalSeconds % 3600) / 60;
     t.second = totalSeconds % 60;
