@@ -45,4 +45,13 @@ void centimize(double *arr, int size)
     {
         *arr++ *= 2.54;
     }
+
+    /*
+    It turn out that *(when used as the dereference operator) and ++ have the same precedence.
+    However, operator of the same precedence are distinguished in a second way: by associativity.
+    Associativity is concerned with whether the compiler performs operations starting with a operator on the right or left.
+
+    The unary operators such as * and ++ have right associativity, so the expression is interpreted as *(ptr++)-
+    which increment the pointer first, then dereference the pointer.
+    */
 }

@@ -20,7 +20,7 @@ int main()
 
     cout << ptr << endl;
 
-    delete[] ptr;
+    delete[] ptr; // []
 
     return 0;
 }

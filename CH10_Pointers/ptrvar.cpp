@@ -1,4 +1,5 @@
 // pointer (address variables)
+// make sure you give every pointer a valid address value before using it.
 
 #include <iostream>
 
@@ -19,7 +20,7 @@ int main()
     ptr = &var1; // store the address of var1
 
     cout << ptr << endl;  // print the address
-    cout << *ptr << endl; // print the value
+    cout << *ptr << endl; // print the value - dereferencing
 
     ptr = &var2; // store the address of var2
 
