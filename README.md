@@ -9,17 +9,17 @@ independently.
 
 The chapter directories follow the progression of the book:
 
-| Directory | Topic |
-| --- | --- |
-| `Ch2_CPP_Programming_Basics` | Basic input/output, arithmetic, formatting, and simple programs |
-| `Ch3_Loops_And_Decisions` | `for`, `while`, `do...while`, `if`, `switch`, and character processing |
-| `Ch4_Structures` | Structures, enumerations, and grouped data |
-| `Ch5_Functions` | Function declarations, recursion, overloads, defaults, and pass-by-reference |
-| `Ch6_Objects_And_Classes` | Classes, constructors, member functions, and object-based programs |
-| `Ch7_Arrays_And_Strings` | Arrays, C strings, `std::string`, stacks, queues, and array-based classes |
-| `CH8_Operator_Overloading` | Operator overloading, conversions, and custom types |
-| `CH9_Inheritance` | Public/private inheritance, derived classes, ambiguity, and hierarchies |
-| `CH10_Pointers` | Addresses, pointers, pointer-to-pointer, dynamic memory, and pointer sorting |
+| Directory                    | Topic                                                                        |
+| ---------------------------- | ---------------------------------------------------------------------------- |
+| `Ch2_CPP_Programming_Basics` | Basic input/output, arithmetic, formatting, and simple programs              |
+| `Ch3_Loops_And_Decisions`    | `for`, `while`, `do...while`, `if`, `switch`, and character processing       |
+| `Ch4_Structures`             | Structures, enumerations, and grouped data                                   |
+| `Ch5_Functions`              | Function declarations, recursion, overloads, defaults, and pass-by-reference |
+| `Ch6_Objects_And_Classes`    | Classes, constructors, member functions, and object-based programs           |
+| `Ch7_Arrays_And_Strings`     | Arrays, C strings, `std::string`, stacks, queues, and array-based classes    |
+| `CH8_Operator_Overloading`   | Operator overloading, conversions, and custom types                          |
+| `CH9_Inheritance`            | Public/private inheritance, derived classes, ambiguity, and hierarchies      |
+| `CH10_Pointers`              | Addresses, pointers, pointer-to-pointer, dynamic memory, and pointer sorting |
 
 The repository also contains `.vscode/tasks.json`, which defines a VS Code
 task for compiling the active source file with Clang.
@@ -184,5 +184,3 @@ configuration; source files are compiled individually.
 - Examples are primarily instructional rather than a single application.
 - Source files use `using namespace std;` and traditional C++ I/O patterns.
 - Some examples intentionally demonstrate errors or incomplete concepts.
-- The chapter naming is not completely consistent (`Ch` and `CH`), so use the
-  directory names exactly as shown.
